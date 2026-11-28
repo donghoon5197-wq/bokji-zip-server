@@ -1,0 +1,443 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>복지.zip | 0~70세 맞춤 정부지원</title><style>
+:root{--p:#6847dc;--ink:#201a38;--muted:#746f86}*{box-sizing:border-box}body{margin:0;font-family:'Malgun Gothic',Arial,sans-serif;background:#f6f4fc;color:var(--ink)}header{background:white;padding:22px max(5vw,20px);font-size:26px;font-weight:900;color:var(--p)}.hero{padding:70px max(5vw,20px);background:linear-gradient(125deg,#5335c5,#9575ee);color:white}.wrap{max-width:1100px;margin:auto}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:12px 0}.hero p{line-height:1.8;color:#eee7ff}.main{max-width:1100px;margin:-35px auto 50px;padding:0 20px}.panel{background:white;border-radius:22px;padding:28px;box-shadow:0 12px 35px #29205712;margin-bottom:22px}h2{margin-top:0}.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}label{font-size:13px;font-weight:700;display:block;margin-bottom:8px}input,select{width:100%;border:1px solid #dcd7ef;border-radius:10px;padding:13px;font-size:16px;background:white}button{border:0;border-radius:10px;padding:14px 20px;background:var(--p);color:white;font-weight:800;cursor:pointer}button:disabled{opacity:.6}button.ghost{background:#efeafe;color:#5a3db6}.btn-row{display:flex;gap:8px}.btn-row button{flex:1}.note{color:var(--muted);font-size:13px;line-height:1.7}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{border:1px solid #ebe8f4;border-radius:16px;padding:19px;display:flex;flex-direction:column;gap:12px}.card h3{margin:0;font-size:18px}.card p{font-size:13px;line-height:1.6;color:#666;flex:1}.tag{font-size:12px;color:#6046c4;background:#f1edff;border-radius:8px;padding:7px 9px;align-self:start}.sub{color:var(--muted);font-size:12px}.error{background:#fff2f0;color:#9d342d;padding:12px;border-radius:10px;margin:8px 0;white-space:pre-wrap}.warn{background:#fff8e6;color:#7a5506;padding:12px;border-radius:10px;margin:8px 0;white-space:pre-wrap}.status{margin:12px 0;color:#6559a0}.progress{height:8px;background:#eee9ff;border-radius:8px;overflow:hidden;margin:6px 0}.progress>div{height:100%;width:0;background:var(--p);transition:width .2s}.match-pill{display:inline-block;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;background:#eee9ff;color:#5a3db6}.match-pill.no{background:#fff0ed;color:#a13b35}.match-pill.yes{background:#e8f7ee;color:#217344}.match-pill.unknown{background:#fff6df;color:#91630b}.criteria{display:flex;gap:6px;flex-wrap:wrap}.reasons{font-size:12px;color:#5d5873;margin:0;padding-left:16px;line-height:1.6}.reasons-box summary{font-size:12px;color:#6559a0;cursor:pointer}.filter-summary{background:#f6f3ff;border-radius:12px;padding:14px;line-height:1.8;margin:12px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{background:#f7f5ff;border-radius:12px;padding:12px}.stat b{display:block;font-size:22px;color:var(--p)}.stat span{font-size:12px;color:var(--muted)}.stat.yes b{color:#217344}.stat.unknown b{color:#91630b}.stat.no b{color:#a13b35}.breakdown{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.breakdown th,.breakdown td{border-bottom:1px solid #ebe8f4;padding:6px;text-align:center}.breakdown th:first-child,.breakdown td:first-child{text-align:left}.secondary-results{margin-top:22px;border-top:1px solid #e9e4f4;padding-top:16px}.secondary-results summary{cursor:pointer;font-weight:700;color:#665b88}.more{margin-top:12px;width:100%}.kakao-save{border-top:1px solid #ebe8f4;padding-top:10px;margin-top:4px}.kakao-save summary{cursor:pointer;color:#5a3db6;font-weight:800;font-size:13px}.kakao-save .date-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.kakao-save label{margin:0 0 5px}.kakao-save input{padding:10px;font-size:14px}.kakao-save button{width:100%;margin-top:8px}.kakao-result{white-space:pre-line;background:#f4f0ff;border-radius:10px;padding:10px;font-size:13px;line-height:1.6;margin-top:8px}.kakao-save .hint{font-size:12px;color:#746f86;line-height:1.5;margin-top:8px}footer{text-align:center;color:#8c879c;font-size:12px;padding:20px}@media(max-width:750px){.form,.cards,.stats{grid-template-columns:1fr}.hero{padding:45px 20px 75px}}
+</style></head><body><header>복지<span style="color:#27203f">.zip</span></header><section class="hero"><div class="wrap"><strong>0세부터 70세까지, 내게 맞는 복지를 한곳에</strong><h1>흩어진 정부 혜택을 한 번에,<br>복지.zip에서 찾아보세요.</h1><p>정부24 공공서비스 + 중앙부처 복지서비스 실시간 통합 검색<br>나이와 생활 조건에 맞는 정부지원 정책을 찾고, 신청기간을 카카오톡으로 저장해 보세요.</p></div></section><main class="main"><section class="panel"><h2>🔎 정부지원 정책 찾기</h2><p class="note">나이·지역·소득·직업을 각각 판정합니다. 정책 데이터에 조건이 없으면 적합하다고 추정하지 않고 ‘추가 확인 필요’로 분류합니다. 소득은 <b>가구원 수</b>를 함께 입력해야 2026년 기준중위소득 대비 비율로 판정할 수 있습니다.</p><div class="form"><div><label for="age">나이 (만 0~70세)</label><input id="age" type="number" min="0" max="70" value="24"></div><div><label for="region">거주지역</label><select id="region"><option value="">전체 지역</option><option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>경기</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option></select></div><div><label for="income">월 가구소득 (만원)</label><input id="income" type="number" min="0" placeholder="예: 250 (선택)"></div><div><label for="household">가구원 수 (소득 판정용)</label><select id="household"><option value="">선택 안 함</option><option value="1">1인</option><option value="2">2인</option><option value="3">3인</option><option value="4">4인</option><option value="5">5인</option><option value="6">6인</option><option value="7">7인 이상</option></select></div><div><label for="job">직업·경제활동 상태</label><select id="job"><option value="">전체</option><option value="학생">학생</option><option value="취업준비">취업준비생</option><option value="근로">직장인·근로자</option><option value="자영업">자영업·소상공인</option><option value="창업">창업 준비·창업자</option><option value="실업">실업·구직 중</option><option value="육아">육아·가사</option><option value="은퇴">은퇴·퇴직</option><option value="무직">무직·기타</option></select></div><div><label for="word">정책 키워드 (선택)</label><input id="word" placeholder="예: 주거, 취업, 기초연금"></div><div><label for="scope">수집 범위</label><select id="scope"><option value="all">전체 정책 수집 (권장)</option><option value="quick">빠른 시연 (정부24 최대 2,000건)</option></select></div><div class="btn-row" style="grid-column:span 2"><button id="search">정부 정책 통합 검색 →</button><button id="refresh" class="ghost" title="저장된 데이터를 무시하고 API에서 다시 받습니다">데이터 새로 받기</button></div></div><div id="profile" class="note" aria-live="polite"></div><div id="status" class="status">검색을 시작하면 실제 정부 API에 연결합니다.</div><div class="progress" id="progressWrap" hidden><div id="progressBar"></div></div></section><section class="panel"><h2>✨ 조건 일치 정책 <span id="matchedCount">0</span>건 <span class="sub">/ 검색 대상 <span id="count">0</span>건</span></h2><p class="note">‘검색 대상’은 API에서 수집한 전체 정책(키워드·중복 제거 후)이고, ‘조건 일치’는 나이·지역·소득·직업이 <b>모두 데이터로 확인된</b> 정책입니다. 공식 홈페이지를 확인하거나 신청기간을 입력해 카카오톡으로 보낼 수 있습니다.</p><div id="errors"></div><div id="stats" class="stats" hidden></div><div id="filterSummary" class="filter-summary" hidden></div><h3>✅ 조건 일치 <span id="matchedCount2">0</span>건</h3><div class="cards" id="cards"></div><details id="unknownSection" class="secondary-results" open hidden><summary id="unknownTitle">추가 확인 필요</summary><p class="note">API에 일부 조건이 없거나 자유서술형으로만 제공되어 신청 자격을 확정할 수 없는 정책입니다. 확인된 조건이 많은 순으로 정렬합니다.</p><div class="cards" id="unknownCards"></div></details><details id="excludedSection" class="secondary-results" hidden><summary id="excludedTitle">조건 불일치</summary><div class="cards" id="excludedCards"></div></details></section><section class="panel"><h2>ℹ️ 시연 안내</h2><p class="note">정부24 공공서비스(목록·지원조건)와 중앙부처 복지서비스의 실제 데이터를 조회합니다. 처음 검색할 때 전체 정책(약 1만 건)을 받아 오므로 수십 초가 걸릴 수 있으며, 받은 데이터는 이 브라우저에 12시간 저장되어 이후 검색은 즉시 표시됩니다. 검색 결과는 참고용이며, 신청 전 해당 기관의 공식 지원 조건을 확인해 주세요. 소득 판정은 입력한 월 가구소득을 기준중위소득과 단순 비교한 값으로, 실제 심사에 쓰이는 소득인정액(재산 환산 포함)과 다를 수 있습니다.</p></section></main><footer>© 복지.zip · 출처: 행정안전부 정부24 공공서비스(혜택) 정보, 한국사회보장정보원 중앙부처 복지서비스</footer><script>
+/*CORE:START*/
+/* ================= 설정 ================= */
+// ⚠ 이 키는 파일을 연 누구나 볼 수 있습니다. 공개된 적이 있다면 공공데이터포털에서 재발급하세요.
+const KEY='fed8f319880cf2e6bfd6a8f722395805d283d2ffbeeaf23c624c53af0d536906';
+// 키를 숨기려면 프록시(동봉한 cloudflare-worker.js) 주소를 넣고 KEY를 ''로 비우세요. 비워 두면 API를 직접 호출합니다.
+const PROXY_BASE='';
+const GOV24_BASE='https://api.odcloud.kr/api/gov24/v3';
+const WELFARE_BASE='https://apis.data.go.kr/B554287/NationalWelfareInformationsV001';
+const GOV_PER_PAGE=1000;      // 실측: perPage=1000 정상 응답
+const WELFARE_ROWS=500;       // 실측: 전체 461건이 1회에 수집됨
+const CONCURRENCY=4;
+const QUICK_LIMIT=2000;
+const CACHE_TTL=12*3600*1000;
+// 2026년 기준중위소득(보건복지부 고시 제2025-135호), 단위: 원/월
+const MEDIAN_2026={1:2564238,2:4199292,3:5359036,4:6494738,5:7556719,6:8555952,7:9515150};
+
+/* ================= 공통 유틸 ================= */
+const clean=v=>String(v??'').trim();
+const pick=(o,keys)=>keys.map(k=>o?.[k]).find(v=>v!==undefined&&v!==null&&clean(v))||'';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const num=v=>{if(v===null||v===undefined||clean(v)==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
+const cut=(s,n)=>{s=clean(s);return s.length>n?s.slice(0,n)+'…':s};
+function url(base,params){const u=new URL(base);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));return u.toString()}
+function apiUrl(kind,path,params){
+  if(PROXY_BASE)return url(PROXY_BASE.replace(/\/$/,'')+'/'+kind+'/'+path,params);
+  return url((kind==='gov24'?GOV24_BASE:WELFARE_BASE)+'/'+path,{serviceKey:KEY,...params});
+}
+async function get(u,{retries=2,timeout=45000}={}){
+  let last;
+  for(let i=0;i<=retries;i++){
+    const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeout);
+    try{
+      const r=await fetch(u,{signal:ctl.signal,headers:{Accept:'application/json, application/xml, text/xml'}});
+      const text=await r.text();
+      if(!r.ok){const e=Error('HTTP '+r.status+' · '+text.slice(0,300).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim());e.noRetry=r.status>=400&&r.status<500&&r.status!==429;throw e}
+      return text;
+    }catch(e){
+      last=e.name==='AbortError'?Error('응답 시간 초과('+timeout/1000+'초)'):e instanceof TypeError?Error('네트워크 또는 브라우저 보안(CORS) 차단으로 응답을 받지 못했습니다 ('+e.message+')'):e;
+      if(e.noRetry)break;
+      if(i<retries)await sleep(900*(i+1));
+    }finally{clearTimeout(timer)}
+  }
+  throw last;
+}
+async function pool(tasks,limit,onDone){
+  const results=new Array(tasks.length);let next=0;
+  async function worker(){while(next<tasks.length){const i=next++;try{results[i]={ok:true,value:await tasks[i]()}}catch(e){results[i]={ok:false,error:e}}onDone&&onDone()}}
+  await Promise.all(Array.from({length:Math.min(limit,tasks.length)},worker));
+  return results;
+}
+
+/* ================= 정부24 (페이지네이션) ================= */
+function parseOdcloud(raw){
+  let d;try{d=JSON.parse(raw)}catch{throw Error('정부24 응답이 JSON이 아닙니다: '+raw.slice(0,120))}
+  if(!Array.isArray(d.data))throw Error(clean(d.msg||d.message||d.error||'응답에 data 배열이 없습니다')+(d.code!==undefined?' (code '+d.code+')':''));
+  return d;
+}
+// path의 전체 페이지를 수집. 실패한 페이지는 기록하고 나머지는 계속 수집합니다.
+async function fetchGovPaged(path,maxRows,onProgress){
+  const first=parseOdcloud(await get(apiUrl('gov24',path,{page:1,perPage:GOV_PER_PAGE,returnType:'JSON'})));
+  const total=Number(first.totalCount)||first.data.length;
+  const target=Math.min(total,maxRows||Infinity);
+  const pages=Math.max(1,Math.ceil(target/GOV_PER_PAGE));
+  let done=1;onProgress&&onProgress(done,pages);
+  const tasks=[];for(let p=2;p<=pages;p++)tasks.push(async()=>parseOdcloud(await get(apiUrl('gov24',path,{page:p,perPage:GOV_PER_PAGE,returnType:'JSON'}))).data);
+  const res=await pool(tasks,CONCURRENCY,()=>onProgress&&onProgress(++done,pages));
+  const rows=[...first.data],failed=[];
+  res.forEach((r,i)=>{if(r.ok)rows.push(...r.value);else failed.push({page:i+2,message:r.error.message})});
+  return {rows:rows.slice(0,target),total,pages,failed};
+}
+
+/* ================= 복지서비스 (XML) ================= */
+// srchKeyCode는 필수입니다(누락 시 INVALID_REQUEST_PARAMETER_ERROR — 실측).
+function parseWelfareXml(raw){
+  const doc=new DOMParser().parseFromString(raw,'text/xml');
+  if(doc.querySelector('parsererror'))throw Error('복지서비스 XML 응답 해석 실패');
+  const val=tag=>doc.getElementsByTagName(tag)[0]?.textContent?.trim()||'';
+  const items=[...doc.getElementsByTagName('servList')].map(n=>{const o={};for(const c of n.children)o[c.localName||c.tagName]=clean(c.textContent);return o});
+  const code=val('resultCode'),auth=val('returnAuthMsg');
+  if(!items.length&&auth)throw Error('인증 오류: '+auth+' ('+val('returnReasonCode')+')');
+  if(!items.length&&code&&code!=='0'&&code!=='00')throw Error((val('resultMessage')||'API 오류')+' (resultCode '+code+')');
+  return {total:Number(val('totalCount'))||items.length,items};
+}
+async function fetchWelfareAll(extra={},parse=parseWelfareXml){
+  const call=p=>get(apiUrl('welfare','NationalWelfarelistV001',{callTp:'L',pageNo:p,numOfRows:WELFARE_ROWS,srchKeyCode:'003',...extra})).then(parse);
+  const first=await call(1);const pages=Math.max(1,Math.ceil(first.total/WELFARE_ROWS));
+  const rows=[...first.items],failed=[];
+  for(let p=2;p<=pages;p++){try{rows.push(...(await call(p)).items)}catch(e){failed.push({page:p,message:e.message})}}
+  return {rows,total:first.total,pages,failed};
+}
+
+/* ================= 지역 ================= */
+const REGION_NAMES=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const REGION_FULL={서울:['서울특별시'],부산:['부산광역시'],대구:['대구광역시'],인천:['인천광역시'],광주:['광주광역시'],대전:['대전광역시'],울산:['울산광역시'],세종:['세종특별자치시'],경기:['경기도'],강원:['강원특별자치도','강원도'],충북:['충청북도'],충남:['충청남도'],전북:['전북특별자치도','전라북도'],전남:['전라남도'],경북:['경상북도'],경남:['경상남도'],제주:['제주특별자치도','제주도']};
+// 소관기관명의 "앞부분"으로만 시도를 판정합니다(예: '경기도 광주시'는 경기, '광주광역시 북구'는 광주).
+function sidoPrefix(name,allowShort){
+  const t=clean(name).replace(/\s+/g,' ');
+  for(const r of REGION_NAMES){const names=[...REGION_FULL[r],...(allowShort?[r]:[])];if(names.some(n=>t.startsWith(n)))return r}
+  return '';
+}
+function govRegion(p){
+  const type=clean(p.소관기관유형),agency=clean(p.소관기관명);
+  if(/중앙행정/.test(type))return {kind:'national',regions:[],basis:'중앙행정기관 소관('+agency+')'};
+  const full=sidoPrefix(agency,false),short=sidoPrefix(agency,true);
+  if(/시군구|시도|지자체|지방자치|광역|기초|교육청|지방공기업|지방출자|출연/.test(type)&&short)return {kind:'local',regions:[short],basis:type+' 소관('+agency+')'};
+  if(full)return {kind:'local',regions:[full],basis:'소관기관 '+agency};
+  return {kind:'unknown',regions:[],basis:(type||'유형 미상')+' 소관('+(agency||'기관명 없음')+') — 지역 범위 미표기'};
+}
+function regionRule(p,region){
+  if(!region)return rule('yes','지역 전체 선택');
+  const m=p.regionMeta||{kind:'unknown',regions:[]};
+  if(m.kind==='national')return rule('yes','전국 공통 · '+m.basis);
+  if(m.kind==='local')return m.regions.includes(region)?rule('yes','선택 지역 일치 · '+m.basis):rule('no',m.regions.join(',')+' 전용 · '+m.basis);
+  return rule('unknown','지역 확인 불가 · '+m.basis);
+}
+
+/* ================= 정규화 ================= */
+const URL_KEYS=['상세조회URL','온라인신청사이트URL','servDtlLink','서비스URL','신청URL','홈페이지URL','serviceUrl','detailUrl','applyUrl','url'];
+function validHomepage(value){
+  if(typeof value!=='string')return '';
+  const v=value.trim().replace(/&amp;/g,'&');
+  try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function findHomepage(obj,depth=0){
+  if(!obj||typeof obj!=='object'||depth>6)return '';
+  if(Array.isArray(obj)){for(const it of obj){const f=findHomepage(it,depth+1);if(f)return f}return ''}
+  for(const k of URL_KEYS){const f=validHomepage(obj[k]);if(f)return f}
+  for(const [k,v] of Object.entries(obj))if(/(url|link|홈페이지|사이트)/i.test(k)){const f=validHomepage(v);if(f)return f}
+  for(const v of Object.values(obj))if(v&&typeof v==='object'){const f=findHomepage(v,depth+1);if(f)return f}
+  return '';
+}
+const COND_KEYS=['JA0110','JA0111','JA0201','JA0202','JA0203','JA0204','JA0205','JA0313','JA0314','JA0315','JA0316','JA0317','JA0318','JA0319','JA0320','JA0326','JA0327','JA1101','JA1102','JA1103'];
+function normalizeGov(p,cond){
+  const c=cond?Object.fromEntries(COND_KEYS.map(k=>[k,cond[k]??null])):null;
+  return {source:'정부24',sourceId:'gov24',id:clean(p.서비스ID),name:clean(p.서비스명),
+    description:cut(p.서비스목적요약||p.지원내용,220),agency:clean(p.소관기관명),agencyType:clean(p.소관기관유형),
+    userType:clean(p.사용자구분),field:clean(p.서비스분야),views:num(p.조회수)||0,homepage:findHomepage(p),
+    regionMeta:govRegion(p),cond:c,
+    search:[p.서비스명,p.서비스목적요약,p.지원대상,p.지원내용,p.서비스분야,p.소관기관명].map(clean).join(' ').slice(0,1500)};
+}
+function normalizeWelfare(o){
+  return {source:'복지로',sourceId:'welfare',id:o.servId,name:clean(o.servNm),description:cut(o.servDgst,220),
+    agency:[o.jurMnofNm,o.jurOrgNm].filter(Boolean).join(' '),views:num(o.inqNum)||0,homepage:validHomepage(o.servDtlLink||''),
+    regionMeta:{kind:'national',regions:[],basis:'중앙부처 복지서비스 API'},life:clean(o.lifeArray),target:clean(o.trgterIndvdlArray),theme:clean(o.intrsThemaArray),
+    search:[o.servNm,o.servDgst,o.intrsThemaArray,o.lifeArray,o.trgterIndvdlArray,o.jurMnofNm].map(clean).join(' ')};
+}
+function joinGov(listRows,condRows){
+  const byId=new Map(condRows.map(c=>[clean(c.서비스ID),c]));
+  return listRows.map(p=>normalizeGov(p,byId.get(clean(p.서비스ID)))).filter(p=>p.name);
+}
+
+/* ================= 판정 규칙 ================= */
+function rule(status,reason){return {status,reason}}
+const CHILD_STAGES=['영유아','아동','청소년'];
+// age: 정부24는 지원조건 JA0110~JA0111(명시적 최소·최대 연령), 복지로는 API의 age 조회 결과(서버 판정)를 근거로 사용
+function ageRule(p,age,ctx={}){
+  if(p.sourceId==='gov24'){
+    if(!p.cond)return rule('unknown','지원조건(supportConditions) 데이터 없음');
+    const lo=num(p.cond.JA0110),hi=num(p.cond.JA0111);
+    if(lo===null&&hi===null)return rule('unknown','연령 조건 미등록');
+    const range=(lo??'?')+'~'+(hi!==null&&hi>=100?'제한없음':(hi??'?')+'세');
+    if((lo===null||age>=lo)&&(hi===null||age<=hi))return rule('yes','지원조건 연령 '+range);
+    if(hi!==null&&hi<=18&&age>=19)return rule('unknown','자녀·아동 대상('+range+') — 보호자 신청 가능 여부 원문 확인');
+    return rule('no','지원조건 연령 '+range+' 밖');
+  }
+  const ids=ctx.welfareAgeIds;
+  if(!ids)return rule('unknown','복지로 연령 조회 실패 — 연령 확인 불가');
+  if(ids.has(p.id))return rule('yes','복지로 API 연령('+age+'세) 조회 결과에 포함');
+  const stages=CHILD_STAGES.filter(s=>p.life.includes(s));
+  if(age>=19&&stages.length&&!/청년|중장년|노년/.test(p.life))return rule('unknown','자녀 대상('+p.life+') — 보호자 신청 가능 여부 원문 확인');
+  return rule('no','복지로 API 연령('+age+'세) 조회 결과에 없음'+(p.life?' · 생애주기: '+p.life:''));
+}
+const INCOME_BANDS=[{code:'JA0201',label:'중위 0~50%',max:50},{code:'JA0202',label:'중위 51~75%',max:75},{code:'JA0203',label:'중위 76~100%',max:100},{code:'JA0204',label:'중위 101~200%',max:200},{code:'JA0205',label:'중위 200% 초과',max:Infinity}];
+function incomePct(income,household){const m=MEDIAN_2026[Math.min(7,Number(household))];return m?Number(income)*10000/m*100:null}
+function incomeRule(p,c){
+  if(c.income==='')return rule('yes','소득 조건 미지정');
+  const pct=c.household?incomePct(c.income,c.household):null;
+  if(pct===null)return rule('unknown','가구원 수 미입력 — 중위소득 비율 계산 불가');
+  const pctText='입력 소득 = 중위 '+pct.toFixed(0)+'%';
+  if(p.sourceId!=='gov24')return rule('unknown',(p.target&&p.target.includes('저소득')?'저소득층 대상 — 소득 기준 원문 확인':'소득 조건 데이터 없음')+' ('+pctText+')');
+  if(!p.cond)return rule('unknown','지원조건 데이터 없음 ('+pctText+')');
+  const allowed=INCOME_BANDS.filter(b=>p.cond[b.code]==='Y');
+  if(!allowed.length)return rule('unknown','소득 구간 미등록 ('+pctText+')');
+  const mine=INCOME_BANDS.find(b=>pct<=b.max);
+  if(allowed.length===INCOME_BANDS.length)return rule('yes','모든 소득 구간 허용으로 등록 ('+pctText+')');
+  return allowed.includes(mine)?rule('yes',mine.label+' 허용 ('+pctText+')'):rule('no',mine.label+' 비대상 · 허용: '+allowed.map(b=>b.label).join(', '));
+}
+const JOB_CODES={JA0313:'농업인',JA0314:'어업인',JA0315:'축산업인',JA0316:'임업인',JA0317:'초등학생',JA0318:'중학생',JA0319:'고등학생',JA0320:'대학(원)생',JA0326:'근로자·직장인',JA0327:'구직자·실업자'};
+const JOB_GROUP=Object.keys(JOB_CODES);
+const BIZ_CODES={JA1101:'예비창업자',JA1102:'영업 중',JA1103:'생계곤란·폐업예정'};
+const USER_JOB={학생:['JA0317','JA0318','JA0319','JA0320'],취업준비:['JA0327'],실업:['JA0327'],근로:['JA0326'],자영업:['JA1102','JA1103'],창업:['JA1101','JA1102'],육아:[],은퇴:[],무직:[]};
+function jobRule(p,job){
+  if(!job)return rule('yes','직업 전체 선택');
+  if(p.userType&&!/개인|가구|소상공인/.test(p.userType))return rule('no','개인 대상 아님 (사용자구분: '+p.userType+')');
+  if(p.sourceId!=='gov24')return rule('unknown','직업 조건 데이터 없음');
+  if(!p.cond)return rule('unknown','지원조건 데이터 없음');
+  const bizJob=job==='자영업'||job==='창업';
+  if(bizJob){
+    const biz=Object.keys(BIZ_CODES).filter(k=>p.cond[k]==='Y');
+    if(biz.length)return USER_JOB[job].some(k=>p.cond[k]==='Y')?rule('yes','사업자 조건: '+biz.map(k=>BIZ_CODES[k]).join(', ')):rule('no','사업자 조건 불일치: '+biz.map(k=>BIZ_CODES[k]).join(', '));
+    if(/소상공인/.test(p.userType))return rule('yes','사용자구분에 소상공인 포함');
+  }
+  const ys=JOB_GROUP.filter(k=>p.cond[k]==='Y');
+  if(!ys.length)return rule('unknown','직업 조건 미등록');
+  if(ys.length===JOB_GROUP.length)return rule('yes','모든 직업 구분 허용으로 등록');
+  const labels=ys.map(k=>JOB_CODES[k]).join(', ');
+  const codes=USER_JOB[job]||[];
+  if(!codes.length||bizJob)return rule('unknown','선택한 직업에 대응하는 API 코드 없음 · 대상: '+labels);
+  return codes.some(k=>p.cond[k]==='Y')?rule('yes','대상: '+labels):rule('no','대상 직업: '+labels);
+}
+function evaluate(p,c,ctx){
+  const tests={age:ageRule(p,c.age,ctx),region:regionRule(p,c.region),income:incomeRule(p,c),job:jobRule(p,c.job)};
+  const v=Object.values(tests);
+  return {tests,status:v.some(x=>x.status==='no')?'no':v.some(x=>x.status==='unknown')?'unknown':'yes',known:v.filter(x=>x.status==='yes').length};
+}
+// 키워드 필터 → 중복 제거 → 판정 → 3그룹 분류
+// 중복 제거: 정부24는 서비스ID로만, 복지서비스는 같은 이름의 정부24 정책이 있으면 제외(정부24에 구조화된 지원조건이 있음).
+// 이름만으로 정부24끼리 합치면 지역별 동명 정책(예: 각 시군구 '출산장려금')이 사라지므로 하지 않습니다.
+const nameKey=s=>clean(s).replace(/\s/g,'').toLowerCase();
+function classify(items,c,ctx){
+  const word=clean(c.word);
+  const govNames=new Set(items.filter(p=>p.sourceId==='gov24').map(p=>nameKey(p.name)));
+  const seen=new Set();let dupes=0;
+  const target=[];
+  for(const p of items){
+    if(word&&!p.search.includes(word))continue;
+    const k=p.sourceId+':'+(p.id||p.name);
+    if(seen.has(k)||(p.sourceId==='welfare'&&govNames.has(nameKey(p.name)))){dupes++;continue}
+    seen.add(k);target.push(p);
+  }
+  const evaluated=target.map(p=>({...p,evaluation:evaluate(p,c,ctx)}));
+  const byViews=(a,b)=>b.views-a.views;
+  const yes=evaluated.filter(p=>p.evaluation.status==='yes').sort(byViews);
+  const unknown=evaluated.filter(p=>p.evaluation.status==='unknown').sort((a,b)=>b.evaluation.known-a.evaluation.known||b.views-a.views);
+  const no=evaluated.filter(p=>p.evaluation.status==='no').sort(byViews);
+  const breakdown={};
+  for(const k of ['age','region','income','job']){breakdown[k]={yes:0,no:0,unknown:0};for(const p of evaluated)breakdown[k][p.evaluation.tests[k].status]++}
+  return {target:evaluated,yes,unknown,no,dupes,breakdown};
+}
+/*CORE:END*/
+
+/* ================= 캐시 (IndexedDB, 실패해도 동작) ================= */
+const memCache=new Map();
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('bokji-zip',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function cacheGet(key){
+  if(memCache.has(key))return memCache.get(key);
+  try{const db=await idb();const v=await new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(key);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+    if(v&&Date.now()-v.savedAt<CACHE_TTL){memCache.set(key,v);return v}}catch{}
+  return null;
+}
+async function cacheSet(key,value){
+  const v={...value,savedAt:Date.now()};memCache.set(key,v);
+  try{const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,key);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{}
+  return v;
+}
+
+/* ================= 화면 ================= */
+const el=id=>document.getElementById(id);
+function setProgress(text,ratio){el('status').textContent=text;el('progressWrap').hidden=ratio===null;if(ratio!==null)el('progressBar').style.width=Math.round(ratio*100)+'%'}
+function showMsg(cls,text){const d=document.createElement('div');d.className=cls;d.textContent=text;el('errors').append(d)}
+
+async function loadGov(scope,force){
+  const key='gov24:'+scope;
+  if(!force){const c=await cacheGet(key);if(c)return {...c,cached:true}}
+  const max=scope==='quick'?QUICK_LIMIT:Infinity;
+  const prog={list:[0,1],cond:[0,1]};
+  const tick=()=>{const d=prog.list[0]+prog.cond[0],t=prog.list[1]+prog.cond[1];setProgress(`정부24 수집 중… 목록 ${prog.list[0]}/${prog.list[1]}쪽 · 지원조건 ${prog.cond[0]}/${prog.cond[1]}쪽`,d/t)};
+  const [list,cond]=await Promise.allSettled([
+    fetchGovPaged('serviceList',max,(d,t)=>{prog.list=[d,t];tick()}),
+    fetchGovPaged('supportConditions',Infinity,(d,t)=>{prog.cond=[d,t];tick()})
+  ]);
+  if(list.status==='rejected')throw list.reason;
+  const warnings=[];
+  const condRows=cond.status==='fulfilled'?cond.value.rows:[];
+  if(cond.status==='rejected')warnings.push('정부24 지원조건(supportConditions) 수집 실패: '+cond.reason.message+' → 나이·소득·직업이 모두 ‘추가 확인 필요’로 분류됩니다.');
+  else if(cond.value.failed.length)warnings.push(`정부24 지원조건 ${cond.value.pages}쪽 중 ${cond.value.failed.length}쪽 수집 실패(${cond.value.failed.map(f=>f.page).join(',')}쪽) — 해당 정책은 조건 확인 불가로 분류됩니다.`);
+  if(list.value.failed.length)warnings.push(`정부24 목록 ${list.value.pages}쪽 중 ${list.value.failed.length}쪽 수집 실패(${list.value.failed.map(f=>f.page).join(',')}쪽) — 검색 대상이 일부 누락되었습니다.`);
+  const items=joinGov(list.value.rows,condRows);
+  const value={items,total:list.value.total,fetched:list.value.rows.length,condFetched:condRows.length,condTotal:cond.status==='fulfilled'?cond.value.total:0,warnings};
+  // 일부 실패한 결과는 캐시하지 않아 다음 검색에서 다시 시도합니다.
+  return warnings.length?value:await cacheSet(key,value);
+}
+async function loadWelfare(force){
+  const key='welfare:all';
+  if(!force){const c=await cacheGet(key);if(c)return {...c,cached:true}}
+  setProgress('중앙부처 복지서비스 수집 중…',null);
+  const r=await fetchWelfareAll();
+  const value={items:r.rows.map(normalizeWelfare).filter(p=>p.name),total:r.total,fetched:r.rows.length,warnings:r.failed.map(f=>`복지서비스 ${f.page}쪽 수집 실패: ${f.message}`)};
+  return value.warnings.length?value:await cacheSet(key,value);
+}
+async function loadWelfareAgeIds(age,force){
+  const key='welfare:age:'+age;
+  if(!force){const c=await cacheGet(key);if(c)return new Set(c.ids)}
+  const r=await fetchWelfareAll({age});
+  if(r.failed.length)throw Error('일부 페이지 실패');
+  await cacheSet(key,{ids:r.rows.map(o=>o.servId)});
+  return new Set(r.rows.map(o=>o.servId));
+}
+
+function criteriaLabels(p){const labels={age:'나이',region:'지역',income:'소득',job:'직업'};const wrap=document.createElement('div');wrap.className='criteria';for(const [k,v] of Object.entries(p.evaluation.tests)){const s=document.createElement('span');s.className='match-pill '+v.status;s.textContent=labels[k]+' '+(v.status==='yes'?'✓':v.status==='no'?'✕':'?');s.title=v.reason;wrap.append(s)}return wrap}
+function reasonBox(p){const labels={age:'나이',region:'지역',income:'소득',job:'직업'};const d=document.createElement('details');d.className='reasons-box';const s=document.createElement('summary');s.textContent='판정 근거 보기';const ul=document.createElement('ul');ul.className='reasons';for(const [k,v] of Object.entries(p.evaluation.tests)){const li=document.createElement('li');li.textContent=labels[k]+': '+v.reason;ul.append(li)}d.append(s,ul);return d}
+function portalLink(p){const a=document.createElement('a');a.href=p.sourceId==='welfare'?'https://www.bokjiro.go.kr/':'https://www.gov.kr/';a.target='_blank';a.rel='noopener noreferrer';a.textContent='공식 포털 열기 ↗';a.style.color='var(--p)';a.style.fontWeight='bold';return a}
+async function homepageFromDetail(p){
+  if(!p.id)return '';
+  if(p.sourceId==='welfare'){
+    const raw=await get(apiUrl('welfare','NationalWelfaredetailedV001',{callTp:'D',servId:p.id}),{retries:0});
+    const doc=new DOMParser().parseFromString(raw,'text/xml');
+    for(const n of doc.getElementsByTagName('*'))if(/(link|url)/i.test(n.localName)){const f=validHomepage(n.textContent);if(f)return f}
+    return '';
+  }
+  // 정부24 상세는 cond[서비스ID::EQ]로 해당 정책 1건만 조회합니다.
+  const d=parseOdcloud(await get(apiUrl('gov24','serviceDetail',{page:1,perPage:1,returnType:'JSON','cond[서비스ID::EQ]':p.id}),{retries:0}));
+  const row=d.data.find(x=>clean(x.서비스ID)===p.id);
+  return row?findHomepage(row):'';
+}
+function addKakaoSelection(p, card){
+  const details=document.createElement('details');
+  details.className='kakao-save';
+  const summary=document.createElement('summary');
+  summary.textContent='카카오톡으로 정책 일정 보내기';
+  details.append(summary);
+  const hint=document.createElement('p');
+  hint.className='hint';
+  hint.textContent='정책별 신청기간이 API에 항상 제공되지는 않습니다. 공식 공고에서 날짜를 확인한 뒤 입력해 주세요.';
+  details.append(hint);
+  const row=document.createElement('div'); row.className='date-row';
+  const startWrap=document.createElement('div');
+  const startLabel=document.createElement('label'); startLabel.textContent='신청 시작일';
+  const start=document.createElement('input'); start.type='date'; start.required=true;
+  startWrap.append(startLabel,start);
+  const endWrap=document.createElement('div');
+  const endLabel=document.createElement('label'); endLabel.textContent='신청 마감일';
+  const end=document.createElement('input'); end.type='date'; end.required=true;
+  endWrap.append(endLabel,end);
+  row.append(startWrap,endWrap); details.append(row);
+  const send=document.createElement('button'); send.type='button'; send.textContent='연결 코드 발급하기';
+  details.append(send);
+  const result=document.createElement('div'); result.className='kakao-result'; result.hidden=true; result.setAttribute('aria-live','polite');
+  details.append(result);
+  send.addEventListener('click', async()=>{
+    if(!start.value || !end.value){alert('신청 시작일과 마감일을 모두 선택해 주세요.');return}
+    if(start.value>end.value){alert('마감일은 시작일보다 빠를 수 없습니다.');return}
+    send.disabled=true; send.textContent='코드 발급 중...'; result.hidden=true;
+    try{
+      const response=await fetch('/api/web-selections',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          policy_id:p.id, policy_name:p.name, agency:p.agency,
+          description:p.description, start_date:start.value, end_date:end.value,
+          official_url:p.homepage || (p.sourceId==='welfare'?'https://www.bokjiro.go.kr/':'https://www.gov.kr/'),
+          source:p.source
+        })
+      });
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error || '코드 발급에 실패했습니다.');
+      result.textContent=`정책 일정이 저장되었습니다.\n\n정책: ${data.policy_name}\n신청 기간: ${data.start_date} ~ ${data.end_date}\n\n카카오톡에서 복지.zip 채널을 열고 아래 코드를 입력하세요.\n연결코드 ${data.code}\n\n코드는 30분 후 만료되며 한 번만 사용할 수 있습니다.`;
+      result.hidden=false;
+    }catch(error){result.textContent='오류: '+error.message;result.hidden=false}
+    finally{send.disabled=false;send.textContent='연결 코드 발급하기'}
+  });
+  card.append(details);
+}
+function render(p,target){
+  const a=document.createElement('article');a.className='card';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=p.source+(p.field?' · '+p.field:'');a.append(tag);
+  const h=document.createElement('h3');h.textContent=p.name;a.append(h);
+  const d=document.createElement('p');d.textContent=p.description||'공식 사이트에서 정책을 확인하세요.';a.append(d);
+  const s=document.createElement('div');s.className='sub';const r=p.regionMeta;s.textContent=(p.agency||'기관 정보 없음')+' · '+(r.kind==='national'?'전국 공통':r.kind==='local'?'지역: '+r.regions.join(', '):'지역 미확인');a.append(s);
+  a.append(criteriaLabels(p),reasonBox(p));
+  const b=document.createElement('button');b.textContent='정책 홈페이지로 이동 ↗';
+  const info=document.createElement('div');info.className='sub';info.setAttribute('aria-live','polite');
+  b.onclick=async()=>{
+    const known=validHomepage(p.homepage||'');
+    if(known){window.open(known,'_blank','noopener');return}
+    const tab=window.open('about:blank','_blank');if(tab)tab.opener=null;
+    b.disabled=true;b.textContent='공식 홈페이지 확인 중...';info.textContent='';
+    try{
+      const link=await homepageFromDetail(p);
+      if(link){if(tab)tab.location.replace(link);else window.location.href=link}
+      else{if(tab)tab.close();info.textContent='이 정책의 개별 홈페이지 주소가 API에 제공되지 않습니다. 아래 공식 포털에서 정책명을 검색해 주세요.';info.append(document.createElement('br'),portalLink(p))}
+    }catch(e){if(tab)tab.close();info.textContent='정책 홈페이지 확인 실패: '+e.message;info.append(document.createElement('br'),portalLink(p))}
+    finally{b.disabled=false;b.textContent='정책 홈페이지로 이동 ↗'}
+  };
+  a.append(b,info);
+  addKakaoSelection(p,a);
+  target.append(a);
+}
+const PAGE=24;
+function renderGroup(list,containerId){
+  const box=el(containerId);let shown=0;
+  const more=document.createElement('button');more.className='ghost more';
+  const step=()=>{list.slice(shown,shown+PAGE).forEach(p=>render(p,box));shown=Math.min(list.length,shown+PAGE);more.textContent=`더 보기 (${shown}/${list.length})`;more.hidden=shown>=list.length};
+  step();if(list.length>PAGE){more.onclick=step;box.after(more);more.dataset.more='1'}
+}
+function stat(label,value,cls=''){return `<div class="stat ${cls}"><b>${value.toLocaleString('ko-KR')}</b><span>${label}</span></div>`}
+
+async function runSearch(force){
+  const ageText=el('age').value.trim(),age=Number(ageText),word=el('word').value.trim(),region=el('region').value,income=el('income').value.trim(),household=el('household').value,job=el('job').value,scope=el('scope').value;
+  if(ageText===''||!Number.isInteger(age)||age<0||age>70){alert('만 0~70세를 입력하세요.');return}
+  if(income!==''&&(!Number.isFinite(Number(income))||Number(income)<0)){alert('월 가구소득을 확인하세요.');return}
+  const criteria={age,region,income,household,job,word};
+  const pct=income!==''&&household?incomePct(income,household):null;
+  el('profile').textContent=`검색 조건: 만 ${age}세 · ${region||'전국'} · ${income===''?'소득 미입력':'월 가구소득 '+income+'만원'+(household?` (${household}인 가구, 2026 기준중위 ${pct.toFixed(0)}%)`:' (가구원 수 미입력)')} · ${job||'직업 전체'}${word?' · 키워드 “'+word+'”':''}`;
+  for(const b of [el('search'),el('refresh')])b.disabled=true;
+  for(const id of ['cards','unknownCards','excludedCards','errors'])el(id).replaceChildren();
+  document.querySelectorAll('[data-more]').forEach(x=>x.remove());
+  for(const id of ['unknownSection','excludedSection','filterSummary','stats'])el(id).hidden=true;
+  for(const id of ['count','matchedCount','matchedCount2'])el(id).textContent='0';
+  setProgress('정부24 및 복지서비스 API 연결 중…',0);
+  try{
+    const [gov,wel,ageIds]=await Promise.allSettled([loadGov(scope,force),loadWelfare(force),loadWelfareAgeIds(age,force)]);
+    const items=[],srcInfo=[];
+    let networkFail=false;
+    if(gov.status==='fulfilled'){items.push(...gov.value.items);gov.value.warnings.forEach(w=>showMsg('warn',w));srcInfo.push(`정부24: API 전체 ${gov.value.total.toLocaleString()}건 중 ${gov.value.fetched.toLocaleString()}건 수집 (지원조건 ${gov.value.condFetched.toLocaleString()}건)${gov.value.cached?' · 저장된 데이터':''}`)}
+    else{showMsg('error','정부24 API 호출 실패: '+gov.reason.message);networkFail||=/CORS|네트워크/.test(gov.reason.message)}
+    if(wel.status==='fulfilled'){items.push(...wel.value.items);wel.value.warnings.forEach(w=>showMsg('warn',w));srcInfo.push(`복지서비스: API 전체 ${wel.value.total.toLocaleString()}건 중 ${wel.value.fetched.toLocaleString()}건 수집${wel.value.cached?' · 저장된 데이터':''}`)}
+    else{showMsg('error','복지서비스 API 호출 실패: '+wel.reason.message);networkFail||=/CORS|네트워크/.test(wel.reason.message)}
+    if(wel.status==='fulfilled'&&ageIds.status==='rejected')showMsg('warn','복지서비스 연령 조회 실패('+ageIds.reason.message+') → 복지서비스 정책의 나이는 ‘추가 확인 필요’로 분류됩니다.');
+    if(networkFail)showMsg('warn','브라우저가 API 연결을 막았을 수 있습니다. 인터넷 연결을 확인하고 Chrome 또는 Edge로 다시 열어 주세요. 계속 실패하면 동봉한 「실행방법.txt」의 대안을 참고하세요.');
+    if(!items.length){setProgress('수집된 정책이 없습니다. 위 오류를 확인하세요.',null);return}
+    const ctx={welfareAgeIds:ageIds.status==='fulfilled'?ageIds.value:null};
+    const res=classify(items,criteria,ctx);
+    renderGroup(res.yes,'cards');renderGroup(res.unknown,'unknownCards');renderGroup(res.no,'excludedCards');
+    el('count').textContent=res.target.length.toLocaleString();
+    el('matchedCount').textContent=el('matchedCount2').textContent=res.yes.length.toLocaleString();
+    el('unknownSection').hidden=!res.unknown.length;el('unknownTitle').textContent=`추가 확인 필요 ${res.unknown.length.toLocaleString()}건`;
+    el('excludedSection').hidden=!res.no.length;el('excludedTitle').textContent=`조건 불일치 ${res.no.length.toLocaleString()}건`;
+    el('stats').hidden=false;
+    el('stats').innerHTML=stat('검색 대상 (키워드·중복 제거 후)',res.target.length)+stat('조건 일치',res.yes.length,'yes')+stat('추가 확인 필요',res.unknown.length,'unknown')+stat('조건 불일치',res.no.length,'no');
+    const b=res.breakdown,row=(k,l)=>`<tr><td>${l}</td><td>${b[k].yes.toLocaleString()}</td><td>${b[k].unknown.toLocaleString()}</td><td>${b[k].no.toLocaleString()}</td></tr>`;
+    el('filterSummary').hidden=false;
+    el('filterSummary').innerHTML=`<div>${srcInfo.map(s=>s.replace(/</g,'&lt;')).join('<br>')}<br>두 기관 공통 정책 ${res.dupes.toLocaleString()}건은 중복 제거(정부24 우선)했습니다.${!res.yes.length?'<br><b>네 조건을 모두 데이터로 확인한 정책이 없습니다. 아래 ‘추가 확인 필요’를 확인하세요.</b>':''}</div><table class="breakdown"><tr><th>조건별 판정</th><th>✓ 충족</th><th>? 확인 필요</th><th>✕ 불충족</th></tr>${row('age','나이')}${row('region','지역')}${row('income','소득')}${row('job','직업')}</table>`;
+    if(!res.yes.length){const p=document.createElement('p');p.className='note';p.textContent='확인된 조건 일치 정책이 없습니다.';el('cards').append(p)}
+    setProgress('조회 완료 · '+new Date().toLocaleString('ko-KR'),null);
+  }catch(e){showMsg('error','검색 중 오류: '+e.message);setProgress('조회 실패',null)}
+  finally{for(const b of [el('search'),el('refresh')])b.disabled=false}
+}
+el('search').onclick=()=>runSearch(false);
+el('refresh').onclick=()=>runSearch(true);
+</script></body></html>
