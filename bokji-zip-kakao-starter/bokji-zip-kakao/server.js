@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cron from "node-cron";
 import Database from "better-sqlite3";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 dotenv.config();
@@ -12,7 +13,10 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const PORT = Number(process.env.PORT || 3000);
-const db = new Database(path.join(__dirname, "data", "bokji.zip.db"));
+// data 폴더가 없으면 먼저 만들어 줍니다. (Git은 빈 폴더를 올리지 않기 때문)
+const dataDir = path.join(__dirname, "data");
+fs.mkdirSync(dataDir, { recursive: true });
+const db = new Database(path.join(dataDir, "bokji.zip.db"));
 db.pragma("journal_mode = WAL");
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
@@ -74,7 +78,7 @@ function apiUrl(base, params) {
   return u.toString();
 }
 function xmlItems(xml, itemTag) {
-  const blocks = [...xml.matchAll(new RegExp(`<${itemTag}>([\\\\s\\\\S]*?)</${itemTag}>`, "g"))].map(m => m[1]);
+  const blocks = [...xml.matchAll(new RegExp(`<${itemTag}>([\\s\\S]*?)</${itemTag}>`, "g"))].map(m => m[1]);
   return blocks.map(block => {
     const o = {};
     for (const m of block.matchAll(/<([A-Za-z0-9_]+)>([\s\S]*?)<\/\1>/g)) {
