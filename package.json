@@ -1,0 +1,17 @@
+{
+  "name": "bokji-zip-kakao-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "복지.zip 카카오톡 챗봇 + 정책 일정 알림 서버",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3"
+  }
+}
