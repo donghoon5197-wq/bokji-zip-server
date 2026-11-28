@@ -66,86 +66,81 @@ function kakaoReply(text, quickReplies = []) {
 }
 const qr = (label, value = label) => ({ label, value });
 
-async function fetchJson(url) {
-  const r = await fetch(url, { headers: { Accept: "application/json, application/xml, text/xml" } });
-  const body = await r.text();
-  if (!r.ok) throw new Error(`API HTTP ${r.status}: ${body.slice(0, 180)}`);
-  return body;
-}
-function apiUrl(base, params) {
-  const u = new URL(base);
-  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") u.searchParams.set(k, String(v));
-  return u.toString();
-}
-function xmlItems(xml, itemTag) {
-  const blocks = [...xml.matchAll(new RegExp(`<${itemTag}>([\\s\\S]*?)</${itemTag}>`, "g"))].map(m => m[1]);
-  return blocks.map(block => {
-    const o = {};
-    for (const m of block.matchAll(/<([A-Za-z0-9_]+)>([\s\S]*?)<\/\1>/g)) {
-      o[m[1]] = m[2].replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, "").trim();
-    }
-    return o;
-  });
-}
-function govUrl(pathname, params) {
-  if (!process.env.GOV24_SERVICE_KEY) throw new Error("GOV24_SERVICE_KEY가 설정되지 않았습니다.");
-  return apiUrl(`https://api.odcloud.kr/api/gov24/v3/${pathname}`, {
-    serviceKey: process.env.GOV24_SERVICE_KEY, returnType: "JSON", ...params
-  });
-}
-function welfareUrl(pathname, params) {
-  if (!process.env.WELFARE_SERVICE_KEY) throw new Error("WELFARE_SERVICE_KEY가 설정되지 않았습니다.");
-  return apiUrl(`https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/${pathname}`, {
-    serviceKey: process.env.WELFARE_SERVICE_KEY, ...params
-  });
-}
 
-// 기존 index.html에서 사용하던 정부24/복지로 데이터 출처를 서버에서 호출합니다.
-// 기존 프런트엔드의 조건 판정 로직 전체를 복제한 것은 아니며, 챗봇 검색 결과는 참고용입니다.
-async function searchPolicies(keyword = "") {
-  const q = clean(keyword).toLowerCase();
-  const results = [];
-  const errors = [];
+// Gemini AI를 사용해 복지 관련 질문에 답변합니다.
+// 정부24/복지로 등 별도 정책 API 키 없이 동작하지만,
+// 실시간 정책 공고·모집 여부는 공식 출처로 별도 확인해야 합니다.
+async function askGemini(question, user = null) {
+  const apiKey = clean(process.env.GEMINI_API_KEY);
+  if (!apiKey) {
+    throw new Error("Gemini API 키가 설정되지 않았습니다. Render Environment에 GEMINI_API_KEY를 등록해 주세요.");
+  }
 
-  try {
-    const raw = await fetchJson(govUrl("serviceList", { page: 1, perPage: 1000 }));
-    const data = JSON.parse(raw);
-    for (const p of (data.data || [])) {
-      const name = clean(p["서비스명"]);
-      const desc = clean(p["서비스목적요약"] || p["지원내용"]);
-      const agency = clean(p["소관기관명"]);
-      if (!name || (q && !`${name} ${desc} ${agency}`.toLowerCase().includes(q))) continue;
-      results.push({
-        name, description: desc.slice(0, 170), agency, source: "정부24",
-        url: p["상세조회URL"] || p["온라인신청사이트URL"] || "https://www.gov.kr/"
-      });
-    }
-  } catch (e) { errors.push(`정부24: ${e.message}`); }
+  const model = clean(process.env.GEMINI_MODEL) || "gemini-3.8-flash";
+  const profile = user ? [
+    user.age ? `나이: ${user.age}세` : "",
+    user.region ? `거주 지역: ${user.region}` : "",
+    user.job ? `직업 상태: ${user.job}` : "",
+    user.income ? `월 소득(만원): ${user.income}` : "",
+    user.household ? `가구원 수: ${user.household}명` : ""
+  ].filter(Boolean).join("\\n") : "등록된 사용자 정보 없음";
 
-  try {
-    const raw = await fetchJson(welfareUrl("NationalWelfarelistV001", {
-      callTp: "L", pageNo: 1, numOfRows: 500, srchKeyCode: "003"
-    }));
-    const items = xmlItems(raw, "servList");
-    for (const p of items) {
-      const name = clean(p.servNm);
-      const desc = clean(p.servDgst);
-      const agency = clean(p.jurMnofNm || p.jurOrgNm);
-      if (!name || (q && !`${name} ${desc} ${agency} ${p.intrsThemaArray || ""}`.toLowerCase().includes(q))) continue;
-      results.push({
-        name, description: desc.slice(0, 170), agency, source: "복지로",
-        url: p.servDtlLink || "https://www.bokjiro.go.kr/"
-      });
-    }
-  } catch (e) { errors.push(`복지로: ${e.message}`); }
+  const prompt = `
+너는 대한민국 복지·청년정책을 쉽게 설명하는 카카오톡 상담 도우미 '복지.zip'이야.
+반드시 한국어로, 카카오톡에서 읽기 편한 간결한 문장으로 답변해.
 
-  const seen = new Set();
-  const unique = results.filter(p => {
-    const k = p.name.replace(/\s/g, "");
-    if (seen.has(k)) return false;
-    seen.add(k); return true;
+[중요한 정확성 규칙]
+- 실시간 웹 검색이나 정부 정책 데이터베이스에 연결되어 있지 않다.
+- 현재 모집 중인지, 예산이 남았는지, 신청 기간·지원 금액·자격 요건이 확정적인지 추측하지 마.
+- 확실하지 않은 정책명, 금액, 날짜, 소득 기준, 신청 링크를 만들어내지 마.
+- 정책별 세부 조건은 사업연도·지역·공고에 따라 달라질 수 있다고 안내해.
+- 최신 정보 확인이 필요한 경우 정부24(https://www.gov.kr), 복지로(https://www.bokjiro.go.kr), 온통청년(https://www.youthcenter.go.kr) 등 공식 사이트에서 확인하도록 안내해.
+- 사용자의 정보가 부족하면 답을 지어내지 말고, 필요한 조건을 한 번에 하나씩 질문해.
+- 개인별 수급 가능 여부를 확정 판정하지 말고 '가능성이 있는 제도'와 '공식 확인이 필요한 조건'을 구분해.
+- 의료·법률·금융 등 복지정책 외의 질문은 간단히 안내하고 관련 공식기관 확인을 권장해.
+- 답변은 900자 이내로 작성해.
+
+[사용자 프로필]
+${profile}
+
+[사용자 질문]
+${question}
+`.trim();
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.35,
+        maxOutputTokens: 700
+      }
+    }),
+    signal: AbortSignal.timeout(20000)
   });
-  return { items: unique.slice(0, 8), errors };
+
+  const payloadText = await response.text();
+  let payload;
+  try { payload = JSON.parse(payloadText); }
+  catch { throw new Error(`Gemini 응답을 해석할 수 없습니다. HTTP ${response.status}`); }
+
+  if (!response.ok) {
+    const message = payload?.error?.message || `HTTP ${response.status}`;
+    throw new Error(`Gemini API 오류: ${message}`);
+  }
+
+  const answer = (payload?.candidates?.[0]?.content?.parts || [])
+    .map(part => part.text || "")
+    .join("\\n")
+    .trim();
+
+  if (!answer) {
+    const reason = payload?.candidates?.[0]?.finishReason || "응답 없음";
+    throw new Error(`Gemini가 답변을 생성하지 못했습니다. (${reason})`);
+  }
+  return answer.slice(0, 950);
 }
 
 function getUser(id) {
@@ -217,12 +212,14 @@ app.post("/kakao/skill", async (req, res) => {
     if (msg === "내 정보 설정") {
       return res.json(kakaoReply(`저장된 정보\n나이: ${user?.age ?? "미입력"}세\n지역: ${user?.region ?? "미입력"}\n직업: ${user?.job ?? "미입력"}\n\n'맞춤 정책 찾기'를 선택해 정보를 다시 입력할 수 있습니다.`, [qr("맞춤 정책 찾기"), qr("메뉴")]));
     }
-    const { items, errors } = await searchPolicies(msg === "전체" ? "" : msg);
-    if (!items.length) {
-      const detail = errors.length ? `\n\nAPI 연결 확인: ${errors.join(" / ")}` : "";
-      return res.json(kakaoReply(`검색 결과가 없거나 정책 데이터를 불러오지 못했습니다.${detail}`, [qr("주거"), qr("취업"), qr("교육"), qr("메뉴")]));
-    }
-    return res.json(kakaoReply(`복지.zip 정책 검색 결과 (${items.length}건)\n\n${items.map(formatPolicy).join("\n\n")}\n\n※ 현재 결과는 키워드 검색이며, 최종 신청 자격은 각 공식 공고에서 확인해 주세요.`, [qr("정책 일정표"), qr("메뉴")]));
+    const question = msg === "전체"
+      ? "내 상황에서 확인해 볼 만한 대표적인 복지·청년정책 분야를 알려줘. 최신 모집 여부는 단정하지 마."
+      : msg;
+    const answer = await askGemini(question, user);
+    return res.json(kakaoReply(answer, [
+      qr("청년 지원금"), qr("주거 지원"), qr("취업 지원"),
+      qr("교육 지원"), qr("정책 일정표"), qr("메뉴")
+    ]));
   } catch (e) {
     console.error(e);
     res.json(kakaoReply("일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."));
