@@ -1,11 +1,11 @@
 # 복지.zip 카카오톡 챗봇 — 개발용 시작 패키지
 
-이 프로젝트는 사용자가 제공한 `index.html`의 데이터 출처(정부24 공공서비스 API, 복지로 중앙부처 복지서비스 API)를 재사용하는 카카오 챗봇 서버의 시작 버전입니다.
+이 프로젝트는 카카오톡 오픈빌더와 연결되는 복지.zip 챗봇 서버이며, 복지 관련 질문의 답변 생성에 Google Gemini API를 사용합니다. 정부24·복지로 API 키는 필요하지 않습니다.
 
 ## 들어 있는 기능
 
 - 카카오 i 오픈빌더 스킬 웹훅: `POST /kakao/skill`
-- 정부24/복지로 정책 키워드 검색
+- Gemini AI 기반 복지·청년정책 질문 답변 (별도 정부24/복지로 API 키 불필요)
 - 사용자별 카카오 식별자 기반 기본 프로필 저장
 - 정책 일정 등록/조회용 관리자 화면: `/admin.html`
 - 관심 정책 저장 API
@@ -29,7 +29,7 @@ npm install
 cp .env.example .env
 ```
 
-`.env`에 공공데이터포털에서 발급한 정부24/복지로 서비스키를 입력하고 `ADMIN_TOKEN`을 충분히 긴 임의 문자열로 바꿉니다.
+Google AI Studio에서 Gemini API 키를 발급받아 `.env`의 `GEMINI_API_KEY`에 입력하고, `ADMIN_TOKEN`을 충분히 긴 임의 문자열로 바꿉니다.
 
 ```bash
 npm start
@@ -55,7 +55,16 @@ npm start
 - 카카오톡 채널 챗봇: https://business.kakao.com/info/chatbot/
 - 카카오 비즈니스 스킬 가이드: https://kakaobusiness.gitbook.io/main/tool/chatbot/skill_guide/make_skill
 
-## 3. 일정 등록
+## 3. Gemini API 설정
+
+1. Google AI Studio에서 API 키를 생성합니다: https://aistudio.google.com/app/apikey
+2. Render 서비스의 Environment에 `GEMINI_API_KEY`를 추가합니다.
+3. Value에는 발급받은 실제 키를 입력하고 저장합니다.
+4. `GEMINI_MODEL`은 선택 사항이며 기본값은 `gemini-3.8-flash`입니다.
+
+Gemini는 질문을 이해하고 답변을 생성하지만, 이 구성만으로 실시간 정부 정책 공고를 조회하지는 않습니다. 모집 여부, 신청 기간, 지원 금액과 자격은 공식 사이트에서 확인하도록 안내하도록 프롬프트가 설정되어 있습니다. 실제 최신 정책 검색이 필요하면 추후 공식 데이터 소스나 검색 기능을 별도로 연결해야 합니다.
+
+## 4. 일정 등록
 
 관리자 화면 `/admin.html`에서 공식 공고를 확인한 뒤 다음 정보를 등록합니다.
 - 정책명
@@ -68,7 +77,7 @@ npm start
 
 등록된 일정은 `/api/schedules`에서 조회됩니다. 카카오톡에서 `정책 일정표`를 입력하면 등록된 일정 목록을 확인할 수 있습니다.
 
-## 4. 알림 발송 연결
+## 5. 알림 발송 연결
 
 현재는 개발 모드입니다. `.env`의 `BIZMSG_API_URL`, `BIZMSG_API_TOKEN`, `BIZMSG_TEMPLATE_CODE`가 비어 있으면 실제 발송하지 않고 서버 로그에만 기록합니다.
 
@@ -84,7 +93,7 @@ npm start
 
 `#{정책명} 신청 일정 안내입니다. 신청 기간은 #{신청시작일}부터 #{신청마감일}까지입니다. 자세한 내용은 공식 공고를 확인해 주세요. #{공식URL}`
 
-## 5. 운영 전 필수 보완
+## 6. 운영 전 필수 보완
 
 - HTTPS 및 서버 배포(예: Render, Railway, AWS 등)
 - `.env` 비밀키 관리 및 키 교체
@@ -94,3 +103,4 @@ npm start
 - 일정 데이터 수집/검증 프로세스와 공고 변경 감지
 - 중복 발송/실패 재시도/발송 이력 모니터링
 - 카카오 정책 및 발송사 최신 규격 재확인
+
