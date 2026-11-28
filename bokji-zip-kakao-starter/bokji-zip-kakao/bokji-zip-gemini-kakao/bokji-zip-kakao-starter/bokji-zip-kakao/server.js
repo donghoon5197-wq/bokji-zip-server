@@ -5,6 +5,7 @@ import Database from "better-sqlite3";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { randomInt } from "node:crypto";
 
 dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +37,12 @@ CREATE TABLE IF NOT EXISTS favorites (
   kakao_user_id TEXT NOT NULL, schedule_id INTEGER NOT NULL,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (kakao_user_id, schedule_id)
+);
+CREATE TABLE IF NOT EXISTS link_codes (
+  code TEXT PRIMARY KEY,
+  schedule_id INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS notification_logs (
   id INTEGER PRIMARY KEY AUTOINCREMENT, kakao_user_id TEXT, schedule_id INTEGER,
@@ -184,6 +191,31 @@ app.post("/kakao/skill", async (req, res) => {
     if (/맞춤 정책|정책 검색|정책 찾아/.test(msg)) {
       return res.json(kakaoReply("정책 검색을 위해 나이를 숫자로 입력해 주세요. (예: 24)", [qr("메뉴", "메뉴")]));
     }
+    // 홈페이지에서 발급한 1회용 연결 코드를 카카오 사용자 계정에 연결합니다.
+    const codeMatch = msg.match(/^(?:연결코드\s*)?(\d{6})$/);
+    if (codeMatch) {
+      const code = codeMatch[1];
+      const link = db.prepare("SELECT * FROM link_codes WHERE code=? AND expires_at>?").get(code, Date.now());
+      if (!link) {
+        db.prepare("DELETE FROM link_codes WHERE expires_at<=?").run(Date.now());
+        return res.json(kakaoReply("연결 코드가 없거나 만료되었습니다. 복지.zip 홈페이지에서 정책을 다시 선택해 새 코드를 발급받아 주세요.", [qr("메뉴")]));
+      }
+      const schedule = db.prepare("SELECT * FROM schedules WHERE id=?").get(link.schedule_id);
+      if (!schedule) {
+        db.prepare("DELETE FROM link_codes WHERE code=?").run(code);
+        return res.json(kakaoReply("선택한 정책 정보를 찾을 수 없습니다. 홈페이지에서 다시 선택해 주세요."));
+      }
+      db.prepare("INSERT OR IGNORE INTO favorites(kakao_user_id,schedule_id) VALUES (?,?)").run(userId, schedule.id);
+      db.prepare("DELETE FROM link_codes WHERE code=?").run(code);
+      return res.json(kakaoReply(
+        `홈페이지에서 선택한 정책을 저장했어요!\n\n정책명: ${schedule.policy_name}\n신청 기간: ${schedule.start_date || "미확인"} ~ ${schedule.end_date || "미확인"}\n소관기관: ${schedule.agency || "정보 없음"}\n\n'정책 일정표'를 입력하면 저장한 신청 기간을 다시 확인할 수 있어요.\n※ 신청 기간은 공식 공고와 반드시 대조해 주세요.`,
+        [qr("정책 일정표"), qr("관심 정책"), qr("메뉴")]
+      ));
+    }
+    if (/^연결코드/.test(msg)) {
+      return res.json(kakaoReply("연결 코드는 숫자 6자리로 입력해 주세요. 예: 연결코드 123456"));
+    }
+
     if (/^\d{1,3}$/.test(msg) && Number(msg) <= 110) {
       upsertUser(userId, { age: Number(msg), region: user?.region, income: user?.income, household: user?.household, job: user?.job, phone: user?.phone, notify_consent: user?.notify_consent });
       return res.json(kakaoReply("거주 지역을 선택해 주세요.", ["서울","부산","대구","인천","광주","대전","울산","세종","경기","강원","충북","충남","전북","전남","경북","경남","제주"].map(x => qr(x))));
@@ -224,6 +256,42 @@ app.post("/kakao/skill", async (req, res) => {
     console.error(e);
     res.json(kakaoReply("일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."));
   }
+});
+
+// 홈페이지에서 선택한 정책과 신청기간을 저장하고, 카카오톡 연결용 1회용 코드를 발급합니다.
+app.post("/api/web-selections", (req, res) => {
+  const { policy_id, policy_name, agency, description, start_date, end_date, official_url, source } = req.body || {};
+  const name = clean(policy_name);
+  const start = clean(start_date);
+  const end = clean(end_date);
+  const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+  if (!name) return res.status(400).json({ error: "정책명이 필요합니다." });
+  if (!datePattern.test(start) || !datePattern.test(end)) {
+    return res.status(400).json({ error: "신청 시작일과 마감일을 모두 입력해 주세요." });
+  }
+  if (start > end) return res.status(400).json({ error: "마감일은 시작일보다 빠를 수 없습니다." });
+  let safeUrl = "";
+  try {
+    const u = new URL(clean(official_url));
+    if (u.protocol === "https:" || u.protocol === "http:") safeUrl = u.href;
+  } catch {}
+  const result = db.prepare(`INSERT INTO schedules
+    (policy_id,policy_name,agency,description,start_date,end_date,official_url,source,verified)
+    VALUES (?,?,?,?,?,?,?,?,0)`).run(
+      clean(policy_id), name, clean(agency), clean(description), start, end,
+      safeUrl, clean(source) || "홈페이지 선택"
+    );
+  db.prepare("DELETE FROM link_codes WHERE expires_at<=?").run(Date.now());
+  let code;
+  do { code = String(randomInt(100000, 1000000)); }
+  while (db.prepare("SELECT 1 FROM link_codes WHERE code=?").get(code));
+  db.prepare("INSERT INTO link_codes(code,schedule_id,expires_at) VALUES (?,?,?)")
+    .run(code, Number(result.lastInsertRowid), Date.now() + 30 * 60 * 1000);
+  res.status(201).json({
+    ok: true, code, expires_in_minutes: 30,
+    policy_name: name, start_date: start, end_date: end,
+    instruction: `카카오톡 복지.zip 채널에서 연결코드 ${code} 입력`
+  });
 });
 
 // 정책 일정 관리 API: 관리자 화면에서 등록한 날짜만 알림 대상으로 사용합니다.
