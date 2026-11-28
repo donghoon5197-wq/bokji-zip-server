@@ -13,6 +13,11 @@ const app = express();
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+
 const PORT = Number(process.env.PORT || 3000);
 // data 폴더가 없으면 먼저 만들어 줍니다. (Git은 빈 폴더를 올리지 않기 때문)
 const dataDir = path.join(__dirname, "data");
